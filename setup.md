@@ -6,7 +6,7 @@
 git clone https://github.com/wata-gh/bizevo-provisioning.git
 ```
 
-vaggrant が入っていない場合はインストールします。
+vagrant が入っていない場合はインストールします。
 
 [vagrant official site](https://www.vagrantup.com/)
 
