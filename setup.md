@@ -10,9 +10,9 @@ vagrant が入っていない場合はインストールします。
 
 [vagrant official site](https://www.vagrantup.com/)
 
-vritualBox が入ってない場合はインストールします。
+virtualBox が入ってない場合はインストールします。
 
-[vritualBox offcial site](https://www.virtualbox.org/)
+[virtualBox offcial site](https://www.virtualbox.org/)
 
 vagrant-berkshelf をインストールします。
 
