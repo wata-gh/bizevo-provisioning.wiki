@@ -102,6 +102,7 @@ berks install
 
 レシピを vm 側へ
 
+パスワードを聞かれるので、「vagrant」と入力。
 ```
 knife solo prepare vagrant@bizevo
 ```
