@@ -14,11 +14,10 @@ virtualBox が入ってない場合はインストールします。
 
 [virtualBox offcial site](https://www.virtualbox.org/)
 
-vagrant-berkshelf vagrant-omnibus をインストールします。
+vagrant-berkshelf をインストールします。
 
 ```
 vagrant plugin install vagrant-berkshelf
-vagrant plugin install vagrant-omnibus
 ```
 
 ```
