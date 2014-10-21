@@ -6,29 +6,61 @@
 git clone https://github.com/wata-gh/bizevo-provisioning.git
 ```
 
+### vagrant
 vagrant が入っていない場合はインストールします。
 
 [vagrant official site](https://www.vagrantup.com/)
 
-virtualBox が入ってない場合はインストールします。
+#### Mac
+```bash
+for Mac
+# Homebrew caskでインストール
+# Homebrewがない場合Homebrewのインストール
+ruby -e "$(curl -fsSL https://raw.github.com/mxcl/homebrew/go/install)"
+# caskもない場合caskのインストール
+brew install caskroom/cask/brew-cask
+
+# インストール
+brew cask install vagrant
+```
+
+#### Windows
+```bash
+for Window
+# chocolateyがない場合
+# 管理者権限のコマンドプロンプトを立ち上げて
+@powershell -NoProfile -ExecutionPolicy unrestricted -Command "iex ((new-object net.webclient).DownloadString('https://chocolatey.org/install.ps1'))" && SET PATH=%PATH%;%ALLUSERSPROFILE%\chocolatey\bin
+
+# インストール
+choco install vagrant
+```
+
+### VirtualBox
+
+VirtualBox が入ってない場合はインストールします。
 
 [virtualBox offcial site](https://www.virtualbox.org/)
 
-vagrant-berkshelf をインストールします。
+#### Mac
+```bash
+for Mac
+brew cask install virtualbox
+```
+
+#### Windows
+```bash
+for Window
+choco install virtualbox
+```
+
+vagrant-berkshelfとberkshelf をインストールします。
 
 ```
 vagrant plugin install vagrant-berkshelf
+gem install berkshelf
 ```
 
-```
-gem i berkshelf
-```
-
-boxファイルの準備をします。
-
-```
-vagrant box add centos7 https://f0fff3908f081cb6461b407be80daf97f07ac418.googledrive.com/host/...
-```
+### vagrant起動
 
 vagrant を立ち上げます
 
@@ -36,8 +68,8 @@ vagrant を立ち上げます
 vagrant up
 ```
 
-
-怒られました。
+boxの関係上一回エラーが出ます。  
+エラーがでなければ下のsshの設定に進んでください。
 
 ```
 Vagrant::Errors::LinuxMountFailed: Failed to mount folders in Linux guest. This is usually because
@@ -53,22 +85,20 @@ The error output from the last command was:
 /sbin/mount.vboxsf: mounting failed with the error: No such device
 ```
 
-起動はしているようなので、sshします
+boxを作り直す必要があります。
 
 ```
+# vmにssh接続
 vagrant ssh
-```
-
-これでなおるらしい。
-
-```
-sudo /etc/init.d/vboxadd setup
+# box作り直し
+[vagrant@localhost ~]$ sudo /etc/init.d/vboxadd setup
+# vmから抜ける
+exit
 ```
 
 vagrant を再起動します。
 
 ```
-exit
 vagrant halt
 vagrant up
 ```
@@ -94,18 +124,21 @@ gem install chef
 gem install knife-solo
 ```
 
-よくわからないけど　berks します。
+chef等必要な物を vm へ準備して構成管理を実行。
 
-```
-berks install
+```bash
+knife solo prepare bizevo
+knife solo cook bizevo
 ```
 
-レシピを vm 側へ
+sshエラーが出たら以下で試してください。
 
 パスワードを聞かれるので、「vagrant」と入力。
 ```
 knife solo prepare vagrant@bizevo
 ```
+
+実際の構成管理実行。
 
 ```
 knife solo cook vagrant@bizevo
