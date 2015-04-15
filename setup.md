@@ -16,7 +16,7 @@ vagrant が入っていない場合はインストールします。
 for Mac
 # Homebrew caskでインストール
 # Homebrewがない場合Homebrewのインストール
-ruby -e "$(curl -fsSL https://raw.github.com/mxcl/homebrew/go/install)"
+ruby -e "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/master/install)"
 # caskもない場合caskのインストール
 brew install caskroom/cask/brew-cask
 
