@@ -53,7 +53,7 @@ for Window
 choco install virtualbox
 ```
 
-vagrant-berkshelfとberkshelf をインストールします。
+### vagrant-berkshelfとberkshelf をインストールします。
 
 ```
 vagrant plugin install vagrant-berkshelf
